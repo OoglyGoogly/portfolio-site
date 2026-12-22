@@ -1,3 +1,5 @@
+/* Not necessary when using netlify.
+
 const buttons = document.querySelectorAll("nav [data-view]");
 const views = document.querySelectorAll("main section[id]");
 
