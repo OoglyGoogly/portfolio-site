@@ -1,10 +1,10 @@
 /* ==========================================================================
    Youngshin Choi's Portfolio — styles.css
-   Gruvbox-inspired dark theme. Palette values are unchanged.
+   Gruvbox-inspired dark theme.
    ========================================================================== */
 
 :root {
-  /* Palette (unchanged) */
+  /* Palette */
   --bg: #222222;
   --surface: #3c3836;
   --surface-hover: #504945;
