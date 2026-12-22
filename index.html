@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <title>Youngshin Choi's Portfolio</title>
+</head>
+<body>
+  <header>
+    <h1>Youngshin Choi's Portfolio</h1>
+
+    <nav aria-label="Main navigation">
+      <button type="button" data-view="home" aria-controls="home">Home</button>
+      <!--<button type="button" data-view="projects" aria-controls="projects">Projects</button>-->
+      <button type="button" data-view="experience" aria-controls="experience">Work Experience</button>
+      <button type="button" data-view="life-outside-of-work" aria-controls="life-outside-of-work">Life Outside of Work</button>
+      <button type="button" data-view="contact" aria-controls="contact">Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h2>Welcome</h2>
+      <p class="lead">Hello, my name is <emp>Youngshin Choi.</emp></p>
+
+      <!-- Quick facts: each tile is a label (dt) and a value (dd) -->
+      <dl class="facts">
+        <div>
+          <dt>School</dt>
+          <dd>Purdue University<span>B.S. Electrical Engineering</span><span>Junior</span></dd>
+        </div>
+        <div>
+          <dt>Graduation</dt>
+          <dd>May 2028<span>Projected</span></dd>
+        </div>
+        <div>
+          <dt>Starting in January</dt>
+          <dd>Tesla<span><span>Controls Software Design</span><span>Internship</span></dd>
+        </div>
+        <div>
+          <dt>Previously</dt>
+          <dd>General Motors<span>Manufacturing Controls</span><span>Co-Op</span></dd>
+        </div>
+      </dl>
+
+      <p>
+        Thank you for visiting, and I hope this page is helpful in getting to know more about me and my accomplishments.
+      </p>
+    </section>
+<!--
+    <section id="projects" hidden>
+      <h2>Projects</h2>
+      <p>My projects will go here.</p>
+    </section>
+-->
+    <section id="experience" hidden>
+      <h2>Work Experience</h2>
+
+      <!-- Employer block: logo beside the role details -->
+      <div class="employer">
+        <!-- Employer logo: change src to your image path. Keep the alt text so screen readers
+             (and anyone whose image doesn't load) still see "General Motors". -->
+        <h3>
+          <img src="images/gm-logo.svg" alt="General Motors" data-autocrop>
+        </h3>
+        <dl class="meta">
+          <div>
+            <dt>Position</dt>
+            <dd>Manufacturing Controls Engineering Co-Op</dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>Marion Metal Stamping, IN</dd>
+          </div>
+          <div>
+            <dt>Duration</dt>
+            <dd>May 18, 2026 – Dec 18, 2026</dd>
+          </div>
+        </dl>
+      </div>
+
+      <h3>Overview</h3>
+      <p>
+        I spent seven months doing a manufacturing controls co-op that supports stamping presses, blanking lines and robotic cells.
+        My work covered PLC logic, operator-interface (HMI) development, electrical design, recovery of legacy control computers, safety evaluation and automation using Python code,
+        along with daily troubleshooting on the plant floor with controls engineers, electricians and maintenance.
+      </p>
+
+      <details>
+        <summary>Technical Skills</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">Skills</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">PLCs &amp; Controls</th>
+              <td>
+                <ul>
+                  <li>Rockwell Studio 5000</li>
+                  <li>RSLinx</li>
+                  <li>Modicon ProWORX</li>
+                  <li>Modicon Modsoft</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">HMI</th>
+              <td>
+                <ul>
+                  <li>Schneider Vijeo Designer</li>
+                  <li>Rockwell FactoryTalk</li>
+                  <li>PanelView</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Drives</th>
+              <td>
+                <ul>
+                  <li>PowerFlex 525 VFDs</li>
+                  <li>Connected Components Workbench</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Electrical Design</th>
+              <td>
+                <ul>
+                  <li>AutoCAD schematics</li>
+                  <li>Bills of materials (BOMs)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Sensors &amp; Safety Devices</th>
+              <td>
+                <ul>
+                  <li>Ultrasonic flow sensors</li>
+                  <li>Safety laser scanners</li>
+                  <li>Light screens</li>
+                  <li>Proximity sensors</li>
+                  <li>Laser barcode scanners</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Robotics</th>
+              <td>
+                <ul>
+                  <li>FANUC robots</li>
+                  <li>Cobots</li>
+                  <li>Roboguide</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Software &amp; IT</th>
+              <td>
+                <ul>
+                  <li>Python</li>
+                  <li>VS Code</li>
+                  <li>Disk imaging</li>
+                  <li>Acronis</li>
+                  <li>Drive Snapshot</li>
+                  <li>System boot repair</li>
+                  <li>Command-line interfaces</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Operating Systems</th>
+              <td>
+                <ul>
+                  <li>Windows 7</li>
+                  <li>Windows 10/11</li>
+                  <li>DOS / FreeDOS</li>
+                  <li>Ubuntu Linux</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Professional Practice</th>
+              <td>
+                <ul>
+                  <li>Parts sourcing &amp; procurement</li>
+                  <li>Technical documentation</li>
+                  <li>Safety audits</li>
+                  <li>Coordination across trades</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details>
+        <summary>Projects</summary>
+
+        <details>
+          <summary>Automatic Inventory Matcher</summary>
+          <p><emp>Problem: </emp>Checking a large equipment parts list against the plant storeroom's inventory was slow, manual and error-prone.</p>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Built a three-stage Python pipeline (extract → match → no-match report) run by a main script.</li>
+            <li>Items match on either the internal part code or the manufacturer part number. The tool standardizes the data first, filters by inventory status, writes one output row per input row in the original order, and records the source sheet and row for every match.</li>
+            <li>Wrote a README covering setup, architecture, how to adapt the tool and troubleshooting.</li>
+            <li>Adapted the tool the same day to build a bill of materials for a project from another site.</li>
+          </ul>
+          <p><emp>Result: </emp>Turned a manual lookup into a repeatable, traceable script that clearly separates in-stock items from missing ones. It was completed, documented and handed off on a shared drive.</p>
+        </details>
+
+        <details>
+          <summary>Flow-Fault Detection for Press Lubrication System</summary>
+          <p><emp>Problem: </emp>The plant had no automatic way to tell when a die-lubricant spray nozzle on a high-speed press stopped spraying.</p>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Configured ultrasonic flow sensors mounted on outside of lubricant hoses. Corrected the output type (NPN → PNP) so the signals reached the PLC through solid-state relays, and calibrated the sensors while press was running.</li>
+            <li>Built register-based fault logic with a senior controls engineer. Each valve firing adds to a counter for that nozzle, and detected flow clears it. When the count passes a threshold, the logic latches a fault and shows a message on the HMI.</li>
+            <li>Revised the logic through three versions to cut nuisance faults while still catching real failures.</li>
+          </ul>
+          <p><emp>Result: </emp>Showed that pulsed flow can be detected from outside the hose without changing the plumbing, and put the fault logic and HMI alerts into use. I documented open questions for follow-up.</p>
+        </details>
+
+        <details>
+          <summary>Portable VFD Motor Control Box</summary>
+          <p><emp>Problem: </emp>I was tasked with designing and building a portable motor-control box.</p>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Reverse-engineered an existing design, then produced an AutoCAD schematic and a full bill of materials.</li>
+            <li>Key design revisions:
+              <ul>
+                <li>Added an interposing relay, because the drive's opto output (~100 mA) couldn't energize the contactor coil (~270 mA).</li>
+                <li>Replaced latching buttons with hold-to-run buttons and added normally closed hardware interlocks between the run and reverse commands.</li>
+                <li>Added E-stop and running-status indicator lights.</li>
+                <li>Added a physical door-interlocked disconnect, then switched to a disconnect that fits the selected fuse class.</li>
+              </ul>
+            </li>
+            <li>Sourced parts, checked vendor substitutes against the design, and coordinated the build with electricians.</li>
+          </ul>
+          <p><emp>Status: </emp>About 85% built. Loading the drive parameters and testing remain, and I documented what's left to finish.</p>
+        </details>
+
+        <details>
+          <summary>Vision Cobot Workstation Setup</summary>
+          <p><emp>Problem: </emp>New vision-inspection cobot cells needed workstation PCs set up with file-transfer and camera software.</p>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Coordinated with IT to get the required software installed.</li>
+            <li>Installed and configured FileZilla and Keyence's vision-system software to match the existing workstations.</li>
+          </ul>
+          <p><emp>Troubleshooting: </emp>After installation, I traced file-transfer errors to incorrect file paths and corrected them.</p>
+          <p><emp>Result: </emp>All the vision cobot PCs were configured and ready for use.</p>
+        </details>
+
+        <details>
+          <summary>Recovering Legacy Control PCs</summary>
+          <p><emp>Problem: </emp>DOS-based control computers on older lines needed reliable replacements and backups.</p>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Rebuilt an industrial PC: restored a working DOS image, moved the line's program files onto it, and salvaged fans and power-button assemblies from retired units.</li>
+            <li>Got an industrial-PC image to boot on standard PC hardware by repairing the DOS boot sector with FreeDOS.</li>
+            <li>Used the same method to build drop-in backup PCs for two more lines, each with Acronis and snapshot images, configured to start the control program automatically.</li>
+            <li>Restored an image onto a replacement maintenance PC and traced a boot failure to a graphics-card mismatch.</li>
+          </ul>
+          <p><emp>Result: </emp>Lines that depend on aging systems now have ready replacement PCs and restorable backup images.</p>
+        </details>
+
+        <details>
+          <summary>Hydraulic-Cushion Pressure Monitoring</summary>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Wrote ladder logic that converts cushion pressure from kg/cm² to psi, checks it against upper and lower limits, and keeps the last five readings in a shifting array for display on the HMI.</li>
+            <li>Fixed the array-shift behavior with sequential copy operations, then worked on the chattering triggers. Approaches included trigger gating, latch and one-shot logic, and threshold tuning.</li>
+          </ul>
+          <p><emp>Status: </emp>Still in development; I documented the trigger issues for the team.</p>
+        </details>
+
+        <details>
+          <summary>Operator HMI Development</summary>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Built and adapted operator screens in Vijeo Designer: pop-up panels, page navigation, improved layout and color, and corrected button mapping.</li>
+            <li>The updated screen was deployed on a blanking line in December 2026.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Legacy Controller Logic Extraction</summary>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Extracted logic in legacy controllers that are not easily accessible unlike modern controllers.</li>
+            <li>Backed up the original controller PC before working with its files.</li>
+            <li>Wrote an automated Python script to open the text-based logic in MS Word's text-editing features to specify font size, page spacing, and formatting so that it matches the layout when the logic is viewed on the original controller PC.</li>
+            <li>Script exports the logic as PDF files and delivered to shared drive.</li>
+          </ul>
+          <p><emp>Result: </emp>Made process of viewing and sharing logic on the legacy controllers much easier, which improves line troubleshooting and serves as a stable backup.</p>
+        </details>
+
+        <details>
+          <summary>Electrical Documentation and Equipment Measurements</summary>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Drew a four-page power-distribution drawing package for an overhead crane, plus CAD drawings and BOMs for proximity-sensor amplifier boxes.</li>
+            <li>Measured drive current and motor and pump temperatures during equipment acceptance testing, and organized the results in an annotated workbook. It records idle and running values plus ambient temperature, with photos marking each measurement point.</li>
+            <li>Reorganized a line upgrade's updated prints into labeled, bound reference booklets, and built a reusable AutoCAD component library.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Recovering a Password-Locked Safety PLC</summary>
+          <p><emp>Problem: </emp>A password-locked safety controller whose program was no longer needed couldn't be reused, and there was no established way to recover it.</p>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Researched why common workarounds don't clear a safety controller's password.</li>
+            <li>Worked out a method to restore the controller to factory defaults, and solved the communication problems that came up afterward.</li>
+            <li>Documented the method internally for the team, including data-loss warnings.</li>
+          </ul>
+          <p><emp>Result: </emp>The team has a repeatable way to return controllers that are no longer needed to service.</p>
+        </details>
+
+        <details>
+          <summary>Safety-Scanner Feasibility Study for Die-Handling Equipment</summary>
+          <p><emp>What I did</emp></p>
+          <ul>
+            <li>Evaluated an area laser scanner for enlarging a safety zone without adding fencing that would block walkways.</li>
+            <li>Mapped the scanner's blind spots, recommended mounting it overhead, found a range limitation, and configured a longer-range model.</li>
+            <li>A vendor consultation confirmed the model couldn't provide the 2D area scan we needed, which pointed the team toward other approaches such as 3D vision.</li>
+          </ul>
+          <p><emp>Result: </emp>Kept the team from committing to a solution that wouldn't do the job.</p>
+        </details>
+      </details>
+
+      <details>
+        <summary>Additional Experience</summary>
+        <ul>
+          <li><emp>Floor troubleshooting: </emp>press and robot faults, light-screen resets, communication and network-adapter problems. On one machine, I helped restore it from a backup program.</li>
+          <li><emp>Robotics: </emp>programmed cobot positions, backed up robot programs, and set up Roboguide for offline programming.</li>
+          <li><emp>Research: </emp>compared EtherNet/IP barcode scanners for automating label capture into the PLC.</li>
+          <li><emp>Safety: </emp>carried out a safety observation audit (unsafe behaviors and conditions) and shadowed lockout and red-tag procedures.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Key Takeaways</summary>
+        <ul>
+          <li>Check each layer (hardware, signal path, logic) before tuning thresholds.</li>
+          <li>Begin troubleshooting with the easiest checks - such as physically broken wires, unresponsive sensors, jumpers around logic, etc.</li>
+          <li>Document as you go, through prints, READMEs and backup images, so the next person can pick up the work.</li>
+          <li>Build recoverable backups for legacy systems before they fail.</li>
+          <li>Verify before putting in permanent changes, and always have a way to return it back to a working state.</li>
+          <li>Keep operator safety and usability as an important consideration in design: hold-to-run controls, hardware interlocks, status lights, etc.</li>
+        </ul>
+      </details>
+
+      <p class="note">Disclaimer: All descriptions are my own and generalized; they do not include company confidential information.</p>
+    </section>
+
+    <section id="life-outside-of-work" hidden>
+      <h2>Life Outside of Work</h2>
+
+      <details>
+        <summary>Car</summary>
+        <p><emp>Pictures</emp></p>
+        <figure>
+          <a href="images/Volvo-V70.JPEG" target="_blank" rel="noopener">
+            <img src="images/Volvo-V70.JPEG" alt="2007 Volvo V70">
+          </a>
+          <figcaption>2007 Volvo V70</figcaption>
+        </figure>
+
+        <p><emp>History</emp></p>
+        <ul>
+          <li><time datetime="2026-04-11">04/11/2026</time><span>Purchased at Club Auto (Chicago, IL)</span></li>
+          <li><time datetime="2026-04-23">04/23/2026</time><span>Delivered (West Lafayette, IN)</span></li>
+          <li><time datetime="2026-04-28">04/28/2026</time><span>Updated insurance to be current vehicle</span></li>
+        </ul>
+
+        <p><emp>Trips</emp></p>
+        <ul>
+          <li><time datetime="2026-04-30">04/30/2026</time><span>First trip to Detroit MI (~600 Miles)</span></li>
+          <li><time datetime="2026-05-14">05/14/2026</time><span>Moved (~120 Miles)</span></li>
+          <li><time datetime="2026-06-05">06/05/2026</time><span>Second trip to Detroit MI (~500 Miles)</span></li>
+          <li><time datetime="2026-07-11">07/11/2026</time><span>Trip to Dayton OH (~200 Miles)</span></li>
+          <li><time datetime="2026-09-05">09/05/2026</time><span>Trip to Red River Gorge KY (~850 Miles)</span></li>
+          <li><time datetime="2026-09-09">09/09/2026</time><span>Trip to Indianapolis IN, Bruno Mars concert (~270 Miles)</span></li>
+          <li><time datetime="2026-11-20">11/20/2026</time><span>Trip to Detroit MI, Mammoth Cave KY, Nashville TN, Great Smoky Mountains TN (~1900 Miles)</span></li>
+        </ul>
+
+        <p><emp>Maintenance and Upgrades Log</emp></p>
+        <ul>
+          <li><time datetime="2026-04-24">04/24/2026</time><span>Replaced Alternator and Blower Motor (Club Auto, Chicago, IL)</span></li>
+          <li><time datetime="2026-04-24">04/24/2026</time><span>Installed spare tire (Ebay)</span></li>
+          <li><time datetime="2026-04-24">04/24/2026</time><span>Installed rubber floor mats (Ebay)</span></li>
+          <li><time datetime="2026-04-25">04/25/2026</time><span>Installed bluetooth adapter (Viva Performance)</span></li>
+          <li><time datetime="2026-04-26">04/26/2026</time><span>Installed front and rear dashcams, Viofo A129S (FB Marketplace)</span></li>
+          <li><time datetime="2026-05-02">05/02/2026</time><span>Replaced A-pillar inner trims (Ebay)</span></li>
+          <li><time datetime="2026-05-30">05/30/2026</time><span>Painted door trims after sanding peeling original paint (Walmart)</span></li>
+          <li><time datetime="2026-06-13">06/13/2026</time><span>Oil change + transmission fluid change + coolant change @ 119k (FCP Euro)</span></li>
+          <li><time datetime="2026-06-15">06/15/2026</time><span>Fixed windshield wipers by reseating connector</span></li>
+          <li><time datetime="2026-06-15">06/15/2026</time><span>Fixed sunroof by disconnecting broken alarm system and replacing fuses (Autozone)</span></li>
+          <li><time datetime="2026-06-20">06/20/2026</time><span>Replaced right windshield seal, ran out of side clips due to user error (Ebay + weather seals from Lowe's)</span></li>
+          <li><time datetime="2026-06-24">06/24/2026</time><span>Replaced rest of the windshield seals (Ebay + weather seals from Lowe's)</span></li>
+          <li><time datetime="2026-07-02">07/02/2026</time><span>Replaced gas cap and hoses due to EVAP leak (Ebay, Autozone)</span></li>
+          <li><time datetime="2026-07-04">07/04/2026</time><span>Replaced dry-rotted windshield drip mouldings (Ebay)</span></li>
+          <li><time datetime="2026-07-19">07/19/2026</time><span>Oil change @ 122k (FCP Euro)</span></li>
+          <li><time datetime="2026-07-28">07/28/2026</time><span>Replaced broken mirror turn signal cover, passenger side mirror (Ebay)</span></li>
+          <li><time datetime="2026-08-08">08/08/2026</time><span>Replaced blower motor resistor (RockAuto)</span></li>
+          <li><time datetime="2026-08-15">08/15/2026</time><span>Installed Vogtland lower springs, rear (Viva Performance)</span></li>
+          <li><time datetime="2026-08-20">08/20/2026</time><span>Installed Vogtland lower springs, front (Viva Performance)</span></li>
+          <li><time datetime="2026-08-31">08/31/2026</time><span>Replaced front brake flex hoses (FCP Euro)</span></li>
+          <li><time datetime="2026-09-04">09/04/2026</time><span>Got alignment (Discount Tire)</span></li>
+          <li><time datetime="2026-09-09">09/09/2026</time><span>Got passenger side mirror damaged in parking garage in Indianapolis, later got compensated</span></li>
+          <li><time datetime="2026-09-16">09/16/2026</time><span>Installed BBS RGR wheels with Falken Ziex 950 A/S tires (FB Marketplace + Discount Tire)</span></li>
+          <li><time datetime="2026-09-18">09/18/2026</time><span>Got second alignment (Discount Tire)</span></li>
+          <li><time datetime="2026-09-19">09/19/2026</time><span>Painted bumper corner trims to be black to match door trims (Walmart)</span></li>
+          <li><time datetime="2026-09-19">09/19/2026</time><span>Oil Change @ 128k (FCP Euro)</span></li>
+          <li><time datetime="2026-09-25">09/25/2026</time><span>Restored driver side headlight w 2K clearcoat (Amazon)</span></li>
+          <li><time datetime="2026-10-10">10/10/2026</time><span>Replaced broken passenger side mirror with oem replacement (Ebay)</span></li>
+          <li><time datetime="2026-10-18">10/18/2026</time><span>Painted lower bumper to colormatch, adhesion promotor + primer + 2 x basecoat + 2 x 2k clearcoat (Autozone, Paintscratch, Amazon)</span></li>
+          <li><time datetime="2026-11-18">11/18/2026</time><span>Oil change @ 130k (FCP Euro)</span></li>
+          <li><time datetime="2026-11-28">11/28/2026</time><span>Installed new front and rear H&amp;R lowering springs (FCP Euro)</span></li>
+          <li><time datetime="2026-11-28">11/28/2026</time><span>Replaced passenger side CV axle + both front swaybar links (RockAuto, FCP Euro)</span></li>
+          <li><time datetime="2026-11-30">11/30/2026</time><span>Reseated windshield wiper motor connector, used zipties for more secure connection</span></li>
+          <li><time datetime="2026-11-30">11/30/2026</time><span>Replaced driver side front caliper to oem replacement (Autozone)</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Computers</summary>
+        <p>asd</p>
+      </details>
+
+      <details>
+        <summary>Cycling</summary>
+        <p>Add information about your hobbies here.</p>
+      </details>
+    </section>
+
+    <section id="contact" hidden>
+      <h2>Contact</h2>
+      <p class="contact">
+        <emp>Email:</emp> <a href="mailto:choi977@purdue.edu">choi977@purdue.edu</a>
+        <emp>Linkedin:</emp> <a href="https://www.linkedin.com/in/youngshin-choi">Linkedin.com/in/youngshin-choi</a>
+        <emp>Work Location: </emp><a href="https://maps.app.goo.gl/GfQa9VwnmLZaGF918">Tesla Giga Texas, Austin, TX</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Youngshin Choi</p>
+  </footer>
+
+  <script src="logo-autocrop.js" defer></script>
+  <script src="app.js"></script>
+  <script>
+    /* Highlights the button for the page that's showing. It only watches which
+       section is visible, so it works alongside app.js without changing it. */
+    (() => {
+      const buttons = document.querySelectorAll("nav button[aria-controls]");
+      const isShown = (el) => el && !el.hidden && getComputedStyle(el).display !== "none";
+      const mark = () => {
+        buttons.forEach((button) => {
+          const section = document.getElementById(button.getAttribute("aria-controls"));
+          if (isShown(section)) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        });
+      };
+      document.querySelectorAll("main > section").forEach((section) => {
+        new MutationObserver(mark).observe(section, { attributes: true, attributeFilter: ["hidden", "style", "class"] });
+      });
+      mark();
+    })();
+  </script>
+</body>
+</html>

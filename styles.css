@@ -1,0 +1,840 @@
+/* ==========================================================================
+   Youngshin Choi's Portfolio — styles.css
+   Gruvbox-inspired dark theme. Palette values are unchanged.
+   ========================================================================== */
+
+:root {
+  /* Palette (unchanged) */
+  --bg: #222222;
+  --surface: #3c3836;
+  --surface-hover: #504945;
+  --text: #ebdbb2;
+  --text-muted: #a89984;
+  --yellow: #fabd2f;
+  --aqua: #5293a5;
+  --green: #b9c832;
+  --orange: #db9806;
+
+  /* Derived tokens: built from the palette so the theme stays consistent */
+  --text-muted-strong: color-mix(in srgb, var(--text-muted) 80%, var(--text)); /* 4.9:1 on --surface */
+  --line: var(--surface-hover);
+  --radius: 0.6rem;
+  --radius-sm: 0.4rem;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --content-width: 68rem;
+  --text-width: 95ch; /* max line length for paragraphs like the overview */
+  --transition: 150ms ease;
+
+  /* Dropdown level colors: change these to recolor each level */
+  --level-1: var(--aqua);  /* main dropdowns (Technical Skills, Projects, Car...) */
+  --level-2: var(--green); /* dropdowns inside them (each project) */
+
+  color-scheme: dark; /* dark scrollbars and native controls */
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 5rem; /* keeps jumped-to content clear of the sticky header */
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word; /* long trip/route lines wrap on phones */
+}
+
+/* Make sure sections toggled by app.js stay hidden even if a rule sets display */
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background-color: var(--yellow);
+  color: var(--bg);
+}
+
+/* --------------------------------------------------------------------------
+   Header: name on the left, page buttons on the right, stays at the top
+   -------------------------------------------------------------------------- */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-2);
+  /* Full-width bar, with its contents lined up with the page content */
+  padding-inline: max(var(--gutter), calc((100% - var(--content-width)) / 2 + var(--gutter)));
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+}
+
+header h1 {
+  margin: 0;
+  color: var(--orange);
+  font-size: 1.15rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation
+   -------------------------------------------------------------------------- */
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--text-muted-strong);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+button:hover {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Current page (set by the small script at the bottom of index.html) */
+nav button[aria-pressed="true"],
+nav button[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--orange) 45%, transparent);
+  background-color: color-mix(in srgb, var(--orange) 15%, var(--bg));
+  color: var(--orange);
+}
+
+/* --------------------------------------------------------------------------
+   Page layout
+   -------------------------------------------------------------------------- */
+
+main {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: var(--space-5) var(--gutter) 4rem;
+}
+
+/* Each page fades in gently when its button is clicked */
+main > section {
+  animation: section-in 250ms ease both;
+}
+
+@keyframes section-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+footer {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: var(--space-4) var(--gutter) var(--space-5);
+  border-top: 1px solid var(--line);
+  color: var(--text-muted-strong);
+  font-size: 0.875rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+
+h2,
+h3 {
+  color: var(--orange);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Page title (Welcome, Work Experience, ...) */
+h2 {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+}
+
+/* Section heading inside a page (Overview, ...) */
+h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 var(--space-2);
+}
+
+/* Avoid a single word left alone on the last line of a paragraph or bullet */
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Comfortable reading width for page paragraphs, fluid on phones */
+main > section > p {
+  max-width: min(100%, var(--text-width));
+}
+
+/* Opening line on the home page */
+.lead {
+  color: var(--text);
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+  line-height: 1.45;
+}
+
+/* Custom inline elements used in index.html */
+emp {
+  font-weight: 700;
+}
+
+par {
+  color: var(--text-muted);
+}
+
+mt {
+  color: var(--text);
+}
+
+a {
+  color: var(--yellow);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--green);
+}
+
+ul {
+  margin: 0 0 var(--space-2);
+  padding-left: 1.4rem;
+}
+
+li + li {
+  margin-top: 0.3rem;
+}
+
+li > ul {
+  margin: 0.3rem 0 0;
+}
+
+li::marker {
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Focus (shared)
+   -------------------------------------------------------------------------- */
+
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Fact tiles (home page) and employer details (work experience)
+   -------------------------------------------------------------------------- */
+
+.facts,
+.meta {
+  margin: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-2);
+  margin-block: var(--space-4) var(--space-5);
+}
+
+.facts > div {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.facts dt,
+.meta dt {
+  color: var(--text-muted-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.facts dd,
+.meta dd {
+  margin: 0.2rem 0 0;
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Second line inside a tile, e.g. "Junior" under Purdue University */
+.facts dd span {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--text-muted-strong);
+  font-weight: 400;
+}
+
+/* Employer block: logo beside location, position and dates */
+.employer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.employer h3 {
+  margin: 0;
+}
+
+.meta {
+  display: flex;
+  flex: 1 1 24rem;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+}
+
+/* Employer logo: sized by height so any logo shape fits.
+   Works for <img src="....svg"> and for <svg> code pasted into the page.
+   Change the height to make the logo bigger or smaller. */
+h3 img,
+h3 svg {
+  display: block;
+  width: auto;
+  height: 3rem;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Keep thin outlines at the edge of a cropped logo from being cut off */
+h3 svg {
+  overflow: visible;
+}
+
+/* Small note at the end of a page */
+.note {
+  margin-top: var(--space-5);
+  color: var(--text-muted-strong);
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Collapsible menus (details / summary)
+   Padding is on the container, so every child (p, ul, figure, nested
+   details) lines up without per-element padding.
+   -------------------------------------------------------------------------- */
+
+main details {
+  --accent: var(--level-1);
+  margin: var(--space-2) 0;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--text);
+  transition: border-color var(--transition);
+}
+
+main details:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+
+main details[open] {
+  padding-bottom: var(--space-4);
+  border-color: var(--accent);
+}
+
+/* First menu after a paragraph or the employer block gets breathing room */
+main > section > :not(details) + details {
+  margin-top: var(--space-4);
+}
+
+main summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 calc(-1 * var(--space-4)); /* full-width click target */
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-size: 1.2rem; /* large text, so aqua meets WCAG AA contrast on --surface */
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--transition);
+}
+
+main summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Custom chevron replaces the default triangle */
+main summary::before {
+  content: "";
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.15em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--transition);
+}
+
+main details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+main summary:hover {
+  color: var(--yellow);
+}
+
+main details[open] > summary {
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+main details p {
+  margin: 0 0 var(--space-2);
+  color: var(--text);
+}
+
+main details > :last-child {
+  margin-bottom: 0;
+}
+
+/* Level 2 (e.g. each project inside Projects): green accent on a darker,
+   slightly green-tinted background. Green title is 7.7:1 on this background. */
+main details details {
+  --accent: var(--level-2);
+  margin: var(--space-1) 0;
+  padding: 0 var(--space-3);
+  border-color: var(--line);
+  background-color: color-mix(in srgb, var(--level-2) 6%, var(--bg));
+}
+
+main details details[open] {
+  padding-bottom: var(--space-3);
+  border-color: var(--accent);
+}
+
+main details details > summary {
+  margin: 0 calc(-1 * var(--space-3));
+  padding: var(--space-2) var(--space-3);
+  font-size: 1.05rem;
+}
+
+main details details[open] > summary {
+  border-bottom-color: var(--surface);
+}
+
+/* Labels like "What I did", "History", "Trips" sit closer to the list they introduce */
+main details p:has(+ ul) {
+  margin-bottom: 0.3rem;
+}
+
+/* A little more space before "Result:", "Status:" and the next label after a list,
+   so each part of a project reads as its own block */
+main details ul + p {
+  margin-top: var(--space-3);
+}
+
+/* Bold labels stand out in yellow so a project is easy to scan
+   (yellow passes contrast on both panel colors: 6.8:1 and 9.4:1) */
+main details emp {
+  color: var(--yellow);
+}
+
+/* --------------------------------------------------------------------------
+   Technical Skills table: category on the left, each skill as its own tag
+   -------------------------------------------------------------------------- */
+
+main details table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+main details th,
+main details td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+main details th:first-child {
+  padding-left: 0;
+}
+
+main details tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* Column headings: small, muted, uppercase */
+main details thead th {
+  padding-top: 0;
+  color: var(--text-muted-strong);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Category names: yellow to match the other labels (6.8:1 on --surface) */
+main details tbody th {
+  width: 13rem;
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+/* Skills as tags that wrap onto new lines */
+main details td ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main details td li {
+  margin: 0;
+  padding: 0.1rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Dated logs (car history, trips, maintenance): date column + entry
+   -------------------------------------------------------------------------- */
+
+main ul:has(> li > time) {
+  margin-bottom: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+main li:has(> time) {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+main li:has(> time):last-child {
+  border-bottom: 0;
+}
+
+main li > time {
+  color: var(--text-muted-strong);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.75; /* lines the date up with the entry's first line */
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Figures
+   -------------------------------------------------------------------------- */
+
+main figure {
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+main figure a {
+  display: inline-block;
+  border-radius: var(--radius);
+}
+
+main figure a:focus-visible {
+  outline-offset: 4px;
+}
+
+main figure img {
+  display: block;
+  max-width: min(100%, 640px);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+main figcaption {
+  margin-top: var(--space-1);
+  color: var(--text-muted-strong); /* readable at small size on --surface */
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Contact
+   -------------------------------------------------------------------------- */
+
+.contact {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.contact span {
+  color: var(--text-muted-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact a {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Tablets and phones
+   -------------------------------------------------------------------------- */
+
+@media screen and (max-width: 640px) {
+  /* Header scrolls away on small screens so it doesn't cover the content */
+  header {
+    position: static;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  nav button {
+    flex: 1 1 calc(50% - 0.25rem); /* two-up, even tap targets */
+    border-color: var(--line);
+  }
+
+  main {
+    padding-top: var(--space-4);
+  }
+
+  .employer {
+    padding: var(--space-3);
+  }
+
+  main details {
+    padding: 0 var(--space-3);
+  }
+
+  main summary {
+    margin: 0 calc(-1 * var(--space-3));
+    padding: var(--space-2) var(--space-3);
+  }
+
+  main details details {
+    padding: 0 var(--space-2);
+  }
+
+  main details details > summary {
+    margin: 0 calc(-1 * var(--space-2));
+    padding: var(--space-2);
+  }
+
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  /* Skills table: stack each category above its tags */
+  main details table,
+  main details tbody,
+  main details tr,
+  main details th,
+  main details td {
+    display: block;
+    width: auto;
+  }
+
+  /* Hide the column headings visually but keep them for screen readers */
+  main details thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  main details tbody th {
+    width: auto;
+    padding: var(--space-2) 0 0.3rem;
+    border-bottom: 0;
+  }
+
+  main details td {
+    padding: 0 0 var(--space-2);
+  }
+
+  main details tbody tr:last-child td {
+    padding-bottom: 0;
+  }
+
+  /* Logs: date above each entry */
+  main li:has(> time) {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility preferences
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  main summary::before {
+    border-color: CanvasText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print: light paper, no nav, all sections and menus visible
+   -------------------------------------------------------------------------- */
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  header {
+    position: static;
+    padding: 0 0 0.5rem;
+    border-color: #999;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  nav {
+    display: none;
+  }
+
+  main,
+  footer {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  main > section {
+    animation: none;
+  }
+
+  [hidden] {
+    display: block !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  header h1,
+  main summary {
+    color: #000;
+  }
+
+  .facts > div,
+  .employer,
+  .contact,
+  main details,
+  main details details {
+    background: none;
+    border-color: #999;
+    break-inside: avoid;
+  }
+
+  main details p,
+  main details emp,
+  main details tbody th,
+  main details td li,
+  .facts dt,
+  .facts dd,
+  .facts dd span,
+  .meta dt,
+  .meta dd,
+  .contact span,
+  main li > time,
+  main figcaption,
+  footer,
+  .note {
+    color: #000;
+  }
+
+  main details td li {
+    background: none;
+    border-color: #999;
+  }
+
+  main li:has(> time) {
+    border-color: #ccc;
+  }
+}
